@@ -114,6 +114,9 @@
     <p class="ev-cat-title">◈ 即將推出</p>
     <div class="ev-grid" id="evUpcoming"></div>
 
+    <p class="ev-cat-title">◇ 活動結束</p>
+    <div class="ev-grid" id="evEnded"></div>
+
   </main>
 
   <footer id="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="../assets/images/logo-circle.jpg" class="footer-logo-icon" alt="噬魂天堂"><div class="footer-brand-text"><span class="logo-text">噬魂天堂</span></div></div><nav class="footer-links"><a href="features-overview.html" class="footer-link"><span class="footer-link__icon">⚔</span>特色介紹</a><span class="footer-link-sep">·</span><a href="rules.html" class="footer-link"><span class="footer-link__icon">◆</span>遊戲規章</a><span class="footer-link-sep">·</span><a href="sponsor.html" class="footer-link"><span class="footer-link__icon">✤</span>贊助須知</a><span class="footer-link-sep">·</span><a href="disclaimer.html" class="footer-link"><span class="footer-link__icon">†</span>免責聲明</a><span class="footer-link-sep">·</span><a href="contact.html" class="footer-link"><span class="footer-link__icon">✉</span>聯絡我們</a></nav></div><div class="footer-copy"><div class="footer-copy__line"></div><p>© 2026 噬魂天堂 · 本遊戲限 18 歲以上玩家參與 · 遊戲有成癮性，請節制遊玩 · 本站與 NC Soft 官方無任何關聯</p></div></div>      <div style="max-width:1080px;margin:0 auto;padding:12px 24px 0;display:flex;flex-direction:column;align-items:center;gap:6px;">
@@ -132,7 +135,7 @@
 
         // 進行中活動
         var activeEl = document.getElementById('evActive');
-        var activeItems = data.active || [];
+        var activeItems = (data.active || []).filter(function(ev) { return !ev.ended; });
         if (activeItems.length) {
           activeEl.innerHTML = activeItems.map(function(ev) {
             var tag = ev.tag || '長期活動';
@@ -173,6 +176,14 @@
             '</div>';
           }).join('');
         }
+        var endedEl = document.getElementById('evEnded');
+        var endedItems = (data.active || []).filter(function(ev) { return ev.ended; });
+        endedEl.innerHTML = endedItems.map(function(ev) {
+          return '<a href="' + (ev.link || '#') + '" class="ev-link ev-link--ended">' +
+            '<div class="ev-link__head"><span class="ev-link__tag ev-link__tag--ended">活動結束</span><div class="ev-link__title">' + ev.title + '</div></div>' +
+            '<div class="ev-link__body"><div class="ev-link__desc">' + (ev.desc || '') + '</div><div class="ev-link__date">' + (ev.date_label || '') + '</div>' +
+            (ev.link ? '<div class="ev-link__arrow">查看詳情</div>' : '') + '</div></a>';
+        }).join('');
       } catch(e) {
         document.getElementById('evActive').innerHTML = '<p style="color:#6a6080;padding:20px;">活動載入失敗，請重新整理頁面。</p>';
       }

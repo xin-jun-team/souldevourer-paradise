@@ -362,6 +362,7 @@ document.addEventListener('DOMContentLoaded', loadHomeData);
     { title:'推文推廣', path:'pages/promote.html', keywords:'推文 推廣 推廣幣 推廣大使 直播 兌換 社團' },
     { title:'轉職服務', path:'pages/class-change.html', keywords:'轉職 簡易轉職 完整轉職 職業 轉換 技能 裝備' },
     { title:'紅利幣', path:'pages/feature-bonus-coin.html', keywords:'紅利 VIP 馬德里 商城 萬能藥 不朽 體力恢復劑 防噴' },
+    { title:'12月年底過冬特惠累積禮', path:'pages/event-dec-winter-gift.html', keywords:'12月 冬季 累積贊助 預購禮包 強化卡自選包 BOSS材料自選箱 雪花幣' },
     { title:'累計贊助禮包', path:'pages/event-sponsor-gift.html', keywords:'贊助 禮包 累計 噬魂同歡慶 噬魂崛起 噬魂征途 噬魂霸主 噬魂之父 噬魂至尊 傳說變身 傳說娃娃' },
     { title:'神奇扭蛋', path:'pages/items-gacha.html', keywords:'神奇扭蛋 扭蛋 gacha 神奇徽章 PVP傷害 PVP減免 魔攻 奇物商 推廣商人 代幣 特殊大獎 保底' },
     { title:'威力彩選號', path:'pages/items-hexagram.html', keywords:'威力彩 選號 抽抽樂 升階石 徽章 hexagram' },

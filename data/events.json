@@ -1,13 +1,13 @@
 {
   "active": [
     {
-      "title": "雙11慶典 🛒",
-      "desc": "單筆贊助滿 $5,111 贈送【烽火慶典】戰場特惠包！戰場勳章或 PVP 貨幣自選＋防爆卷軸＋祝福卷軸，每組帳號限領一組。",
-      "date_label": "11/11 18:00 ～ 11/15 18:00 前",
-      "link": "event-nov-doubles11.html",
-      "tag": "限時活動",
+      "title": "12月年底過冬 · 特惠累積禮 🎁",
+      "desc": "累積贊助 $1,000～$50,000 可領冬季累計禮；12/05 前每達一階，再獲得 1 包 12 月預購禮包。",
+      "date_label": "累積贊助 即日起 ～ 12/31 · 預購加碼 即日起 ～ 12/05",
+      "link": "event-dec-winter-gift.html",
+      "tag": "12月限定",
       "tag_style": "active",
-      "link_text": "查看詳情"
+      "link_text": "查看禮包內容"
     },
     {
       "title": "11月光棍節慶 🛒",
@@ -184,6 +184,16 @@
       "desc": "金風送爽 · 楓紅時節，依累積贊助金額贈送對應秋季禮盒（$1,000 ~ $30,000），越高檔內容越豐厚！",
       "date_label": "即日起 · 累積達標即贈 · 已結束",
       "link": "event-sponsor-gift.html",
+      "tag": "活動結束",
+      "tag_style": "ended",
+      "link_text": "查看詳情",
+      "ended": true
+    },
+    {
+      "title": "雙11慶典 🛒",
+      "desc": "單筆贊助滿 $5,111 贈送【烽火慶典】戰場特惠包！戰場勳章或 PVP 貨幣自選＋防爆卷軸＋祝福卷軸，每組帳號限領一組。",
+      "date_label": "11/11 18:00 ～ 11/15 18:00 · 已結束",
+      "link": "event-nov-doubles11.html",
       "tag": "活動結束",
       "tag_style": "ended",
       "link_text": "查看詳情",
