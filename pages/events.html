@@ -108,7 +108,19 @@
 
     <!-- 進行中活動（JSON 驅動） -->
     <p class="ev-cat-title">◆ 進行中活動</p>
-    <div class="ev-grid" id="evActive"></div>
+    <div class="ev-grid" id="evActive">
+      <a href="event-winter-frost.html" class="ev-link">
+        <div class="ev-link__head">
+          <span class="ev-link__tag ev-link__tag--active">冬季活動</span>
+          <div class="ev-link__title">冬迎寒霜日</div>
+        </div>
+        <div class="ev-link__body">
+          <div class="ev-link__desc">擊殺各地區 BOSS 收集雪花幣，兌換禦寒三件套與結晶；集齊三件裝備還可找製作 NPC 融合。</div>
+          <div class="ev-link__date">活動時間請留意官網公告 · 獎勵永久有效</div>
+          <div class="ev-link__arrow">查看活動內容</div>
+        </div>
+      </a>
+    </div>
 
     <!-- 即將推出 -->
     <p class="ev-cat-title">◈ 即將推出</p>
@@ -135,9 +147,9 @@
 
         // 進行中活動
         var activeEl = document.getElementById('evActive');
-        var activeItems = (data.active || []).filter(function(ev) { return !ev.ended; });
+        var activeItems = (data.active || []).filter(function(ev) { return !ev.ended && ev.link !== 'event-winter-frost.html'; });
         if (activeItems.length) {
-          activeEl.innerHTML = activeItems.map(function(ev) {
+          activeEl.insertAdjacentHTML('beforeend', activeItems.map(function(ev) {
             var tag = ev.tag || '長期活動';
             var style = ev.tag_style || 'permanent';
             var linkText = ev.link_text || '查看詳情';
@@ -157,7 +169,7 @@
             } else {
               return '<div class="' + cardCls + '" style="cursor:default;">' + inner + '</div>';
             }
-          }).join('');
+          }).join(''));
         }
 
         // 即將推出
@@ -185,7 +197,7 @@
             (ev.link ? '<div class="ev-link__arrow">查看詳情</div>' : '') + '</div></a>';
         }).join('');
       } catch(e) {
-        document.getElementById('evActive').innerHTML = '<p style="color:#6a6080;padding:20px;">活動載入失敗，請重新整理頁面。</p>';
+        document.getElementById('evActive').insertAdjacentHTML('beforeend', '<p style="color:#6a6080;padding:20px;">其他活動載入失敗，請重新整理頁面。</p>');
       }
     })();
   </script>
